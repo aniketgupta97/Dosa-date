@@ -1,0 +1,180 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Subiksha Dosa Date 💕</title>
+
+<style>
+:root{
+  --bg1:#ffe8d6;
+  --bg2:#ffd7ba;
+  --card:#ffffffcc;
+  --accent:#e85d04;
+  --dark:#3a3a3a;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  overflow:hidden;
+}
+
+.card{
+  width:min(560px,92vw);
+  background:var(--card);
+  backdrop-filter: blur(8px);
+  border-radius:24px;
+  padding:28px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.15);
+  position:relative;
+}
+
+h1{
+  margin:10px 0;
+  font-size:28px;
+}
+
+p{
+  opacity:.85;
+  line-height:1.4;
+}
+
+.stage{
+  position:relative;
+  height:160px;
+  margin-top:20px;
+  border-radius:18px;
+  background:rgba(255,255,255,.6);
+  border:1px dashed rgba(0,0,0,.1);
+  overflow:hidden;
+}
+
+button{
+  border:none;
+  padding:14px 18px;
+  border-radius:999px;
+  font-weight:700;
+  cursor:pointer;
+  position:absolute;
+  min-width:140px;
+  box-shadow:0 10px 22px rgba(0,0,0,.15);
+}
+
+#yesBtn{
+  background:var(--accent);
+  color:white;
+  left:50%;
+  top:55%;
+  transform:translate(-110%,-50%);
+}
+
+#noBtn{
+  background:#444;
+  color:white;
+  left:50%;
+  top:55%;
+  transform:translate(10%,-50%);
+}
+
+.success{
+  display:none;
+}
+
+.smallBtn{
+  margin-top:18px;
+  padding:10px 16px;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.1);
+  cursor:pointer;
+  background:#f3f3f3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="askScreen">
+<h1>Will you go on a Dosa Date with me? 🥰</h1>
+<p>
+Only one plan tonight…<br>
+Subiksha Foods. Just you, me, and crispy dosa 😌💕
+</p>
+
+<div class="stage" id="stage">
+<button id="yesBtn">Yes 😍</button>
+<button id="noBtn">No 🙈</button>
+</div>
+
+<p style="margin-top:12px;font-size:13px;opacity:.6;">
+Try pressing No 😏
+</p>
+</div>
+
+<div class="success" id="successScreen">
+<h1>Yayyy! It's a Dosa Date 💕</h1>
+<p>
+See you at Subiksha Foods tonight at 7:30 PM.<br>
+Get ready for masala dosa and unlimited chutney 😌
+</p>
+
+<button class="smallBtn" onclick="restart()">Replay 😄</button>
+</div>
+
+</div>
+
+<script>
+const stage = document.getElementById("stage");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const askScreen = document.getElementById("askScreen");
+const successScreen = document.getElementById("successScreen");
+
+function moveNoButton(){
+  const rect = stage.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const maxX = rect.width - btnRect.width - 10;
+  const maxY = rect.height - btnRect.height - 10;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+  noBtn.style.transform = "none";
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", function(e){
+  e.preventDefault();
+  moveNoButton();
+}, {passive:false});
+
+yesBtn.addEventListener("click", function(){
+  askScreen.style.display = "none";
+  successScreen.style.display = "block";
+});
+
+function restart(){
+  successScreen.style.display = "none";
+  askScreen.style.display = "block";
+  noBtn.style.left = "50%";
+  noBtn.style.top = "55%";
+  noBtn.style.transform = "translate(10%,-50%)";
+}
+</script>
+
+</body>
+</html>
